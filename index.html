@@ -105,18 +105,22 @@ section{position:relative;scroll-margin-top:0}
 
 <main id="card" inert>
 <style>
-#home{height:100vh;height:100svh;min-height:560px;overflow:hidden;text-align:center;background:#c9a9bd}
-#scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform-origin:50% 60%;animation:near 16s cubic-bezier(.2,.5,.3,1) both paused}
-@keyframes near{from{scale:1.1}to{scale:1}}#home:not(.wait) #scene{animation-play-state:running}
-#home::before{content:"";position:absolute;z-index:1;inset:0 0 58%;background:linear-gradient(#ffeee694,#ffe9e05c 60%,#ffe9e000)}
-#ti{position:relative;z-index:2;padding:clamp(40px,7.5vh,90px) 16px 0;transition:opacity 1.3s,transform 1.5s cubic-bezier(.2,.7,.2,1)}
-@media(min-aspect-ratio:1/1){#home::before{inset:0 40% 0 0;background:linear-gradient(90deg,#ffeee6c9,#ffeee68c 55%,#ffeee600)}#ti{width:50%;margin-left:3vw;padding-top:14vh}#ti h1{white-space:normal;font-size:clamp(68px,9vw,140px);line-height:.95}#ti h1 small{display:block;line-height:.8}#ti p{font-size:23px}}
+#home{height:100vh;height:100svh;min-height:560px;overflow:hidden;text-align:center;background:#1c0d08 url(img/couple_blur.webp) center/cover;color:#fff1da}
+#scene{position:absolute;left:50%;top:0;width:max(100vw,46.6svh);aspect-ratio:800/1717;margin-left:calc(max(100vw,46.6svh)/-2);transform-origin:50% 45%;animation:near 16s cubic-bezier(.2,.5,.3,1) both paused}
+#scene img,#scene svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}#scene svg{mix-blend-mode:screen}
+#scene circle{animation:lamp 2.6s ease-in-out infinite alternate}#scene circle:nth-child(3n){animation-duration:1.7s;animation-delay:-.9s}#scene circle:nth-child(3n+1){animation-duration:3.4s;animation-delay:-2s}
+@keyframes lamp{0%{opacity:.25}40%{opacity:.6}55%{opacity:.42}100%{opacity:.85}}
+@keyframes near{from{scale:1.08}to{scale:1}}#home:not(.wait) #scene{animation-play-state:running}
+#ti{position:relative;z-index:2;padding:clamp(20px,3.4svh,40px) 16px 0;text-shadow:0 2px 10px #1a0a05;transition:opacity 1.3s,transform 1.5s cubic-bezier(.2,.7,.2,1)}
+#ti h1{color:#ffe0a0;margin:4px 0 6px}
+@media(min-aspect-ratio:29/50){#scene{width:54svh;margin-left:-27svh;-webkit-mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}}
+@media(min-aspect-ratio:4/5){#scene{left:auto;right:5vw;top:auto;bottom:0;margin:0;width:60.74svh;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}#ti{width:calc(100vw - 65svh - 5vw);padding-top:20svh}#ti h1{white-space:normal;font-size:clamp(60px,8vw,140px);line-height:.95;margin:10px 0 18px}#ti h1 small{display:block;line-height:.8}#ti p{font-size:22px}}
 .wait #ti{opacity:0;transform:translateY(26px)}
-h1{font:400 clamp(52px,14.4vw,112px)/1 var(--script);color:var(--wine);margin:10px 0 12px;white-space:nowrap}
+h1{font:400 clamp(52px,14.4vw,112px)/1 var(--script);margin:10px 0 12px;white-space:nowrap}
 #ti p{font:400 19px/1.5 var(--serif)}
 </style>
 <section id="home">
-  <picture><source media="(min-aspect-ratio:1/1)" srcset="img/dawn_w.webp"><img id="scene" src="img/dawn.webp" alt="The bride and groom walk hand in hand along a petal-strewn aisle to a flower mandap below snow mountains"></picture>
+  <div id="scene"><img src="img/couple.webp" alt="The bride and groom hand in hand under velvet drapes, jasmine strings and fairy lights at dusk"><svg viewBox="0 0 800 1717" aria-hidden="true"><circle cx="401" cy="697" r="95" fill="url(#lg)"/><circle cx="281" cy="790" r="75" fill="url(#lg)"/><circle cx="400" cy="818" r="80" fill="url(#lg)"/><circle cx="536" cy="788" r="75" fill="url(#lg)"/><circle cx="156" cy="804" r="44" fill="url(#lg)"/><circle cx="653" cy="798" r="44" fill="url(#lg)"/><circle cx="223" cy="892" r="38" fill="url(#lg)"/><circle cx="563" cy="881" r="38" fill="url(#lg)"/><circle cx="421" cy="872" r="32" fill="url(#lg)"/><circle cx="309" cy="911" r="32" fill="url(#lg)"/><circle cx="127" cy="1303" r="52" fill="url(#lg)"/><circle cx="691" cy="1301" r="52" fill="url(#lg)"/><circle cx="60" cy="1176" r="60" fill="url(#lg)"/><circle cx="17" cy="1205" r="44" fill="url(#lg)"/><circle cx="102" cy="1203" r="44" fill="url(#lg)"/><circle cx="742" cy="1176" r="60" fill="url(#lg)"/><circle cx="712" cy="1203" r="44" fill="url(#lg)"/><circle cx="790" cy="1205" r="44" fill="url(#lg)"/><circle cx="73" cy="1009" r="42" fill="url(#lg)"/><circle cx="98" cy="1013" r="42" fill="url(#lg)"/><circle cx="745" cy="1003" r="44" fill="url(#lg)"/><circle cx="690" cy="1030" r="36" fill="url(#lg)"/></svg></div>
   <div id="ti"><p>Together with our families</p><h1>Nishant<small>&amp;</small>Anshul</h1><p>are getting married<br>8 to 10 February 2027, Himachal</p></div>
 </section>
 
@@ -211,13 +215,13 @@ h1{font:400 clamp(52px,14.4vw,112px)/1 var(--script);color:var(--wine);margin:10
 #way{height:300vh;background:#101638}
 #stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;text-align:center;color:#fff4ea;text-shadow:0 1px 14px #1b0a2ecc}
 #stick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;will-change:opacity,transform}
-#stick::after{content:"";position:absolute;inset:0 0 60%;background:linear-gradient(#1b0a2e99,#1b0a2e00)}
+#stick::after{content:"";position:absolute;inset:0 0 50%;background:linear-gradient(#12071fe6,#12071fbf 50%,#12071f00)}
 #stick h2,#stick p{position:relative;z-index:1}#stick h2{padding:clamp(48px,9vh,96px) 20px 0}#stick p{padding:12px 24px 0;font-size:18px;font-weight:600;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){#way{height:100vh}}
 </style>
 <section id="way"><div id="stick">
-  <picture><source media="(min-aspect-ratio:1/1)" srcset="img/dusk_w.webp"><img src="img/dusk.webp" loading="lazy" alt="The mandap glowing at dusk below the mountains"></picture>
-  <picture><source media="(min-aspect-ratio:1/1)" srcset="img/night_w.webp"><img id="nite" src="img/night.webp" loading="lazy" alt="The same mandap at night under sky lanterns"></picture>
+  <picture><source media="(min-aspect-ratio:1/1)" srcset="img/dusk_w.webp"><img src="img/dusk.webp" loading="lazy" alt="A venue at dusk with velvet drapes, hanging jasmine, fairy lights and candles, snow mountains behind"></picture>
+  <picture><source media="(min-aspect-ratio:1/1)" srcset="img/night_w.webp"><img id="nite" src="img/night.webp" loading="lazy" alt="The same venue at night, lit by candles and fairy lights"></picture>
   <h2>Meet us in the mountains</h2><p>KK Resort, near Jawali, Himachal Pradesh<br>Scroll slowly and let night fall</p>
 </div></section>
 
@@ -247,7 +251,7 @@ input[type=radio],input[type=checkbox]{width:19px;height:19px;margin:0;accent-co
 </section>
 
 <style>
-#end{overflow:hidden;text-align:center;min-height:112vh;padding:clamp(70px,12vh,120px) 20px 38vh;color:#fff4ea;text-shadow:0 1px 12px #0a0e28;background:#0b1030;cursor:pointer}#end>picture img{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}#end::before{content:"";position:absolute;inset:0 0 30%;z-index:1;background:linear-gradient(#0a0e28d9,#0a0e2899 60%,#0a0e2800)}
+#end{overflow:hidden;text-align:center;min-height:112vh;padding:clamp(70px,12vh,120px) 20px 38vh;color:#fff4ea;text-shadow:0 1px 12px #0a0e28;background:#0b1030;cursor:pointer}#end>picture img{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}#end::before{content:"";position:absolute;inset:0 0 14%;z-index:1;background:linear-gradient(#0a0a1ff2,#0a0a1fd9 72%,#0a0a1f00)}
 #end>:not(picture){position:relative;z-index:2}
 #end p{font:400 21px/1.5 var(--serif)}#end .sig{font:400 clamp(50px,13vw,92px)/1.1 var(--script);color:#ffe3a1;margin:6px 0 10px}#end .tip{font:600 17px Mukta,sans-serif;max-width:none;min-height:0;margin:24px 0 14px}
 #end .btn{background:#ffe3a1;color:#4a1030}#bow{width:190px;height:221px;margin:0 auto -14px;filter:drop-shadow(0 8px 8px #0008)}
